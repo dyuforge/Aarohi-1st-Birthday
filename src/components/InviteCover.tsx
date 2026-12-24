@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { PartyPopper } from 'lucide-react';
 import { BIRTHDAY_DATA } from '../data/birthdayData';
-import { LotusMandala, ToranGarland } from './IndianMotifs';
+import { BalloonCluster, BuntingFlags, ConfettiDots } from './IndianMotifs';
 
 interface InviteCoverProps {
   onOpen: () => void;
@@ -9,35 +9,31 @@ interface InviteCoverProps {
 
 export function InviteCover({ onOpen }: InviteCoverProps) {
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-10">
-      {/* Full-bleed Indian festive background image */}
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-10 bg-gradient-to-br from-[#FFF1F2] via-[#FEF9C3] to-[#E0F2FE]">
+      {/* Subtle festive background image */}
       <div
-        className="absolute inset-0 bg-cover bg-center scale-105"
+        className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.hero})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#04231F]/85 via-[#062C27]/80 to-[#041E1A]/95" />
+      <ConfettiDots />
 
-      {/* Top Toran */}
       <div className="absolute top-0 left-0 right-0 z-10">
-        <ToranGarland />
+        <BuntingFlags />
       </div>
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 18 }}
+        initial={{ opacity: 0, scale: 0.92, y: 18 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 max-w-md w-full rounded-3xl border border-[#F59E0B]/45 bg-[#062C27]/75 backdrop-blur-md p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+        transition={{ duration: 0.65 }}
+        className="relative z-10 max-w-md w-full rounded-[2.25rem] border-2 border-[#FBBF24]/70 bg-white/90 backdrop-blur-md p-8 text-center shadow-[0_24px_64px_rgba(30,27,75,0.12)]"
       >
-        <div className="flex justify-center mb-3">
-          <LotusMandala className="w-16 h-16 animate-[spin_28s_linear_infinite]" />
-        </div>
+        <BalloonCluster className="w-20 h-24 absolute -top-10 -right-5 pointer-events-none hidden sm:block" />
 
-        <p className="text-xs uppercase tracking-[0.28em] text-[#FDE68A] mb-3">
-          Shubh Birthday Invite
-        </p>
+        <span className="inline-block rounded-full bg-[#FFE4E6] text-[#E11D48] px-4 py-1 text-xs font-playful font-semibold tracking-wider uppercase mb-4">
+          You&apos;re Invited!
+        </span>
 
-        {/* Kid portrait from internet */}
-        <div className="mx-auto w-36 h-44 arch-frame p-1 bg-gradient-to-b from-[#FDE68A] via-[#F59E0B] to-[#B45309] shadow-lg mb-5">
+        <div className="mx-auto w-36 h-44 arch-frame p-1.5 bg-gradient-to-tr from-[#FB7185] via-[#FBBF24] to-[#2DD4BF] shadow-md mb-5">
           <img
             src={BIRTHDAY_DATA.portrait}
             alt={BIRTHDAY_DATA.fullName}
@@ -45,23 +41,23 @@ export function InviteCover({ onOpen }: InviteCoverProps) {
           />
         </div>
 
-        <h1 className="font-script text-5xl sm:text-6xl text-gold-gradient leading-tight">
+        <h1 className="font-script text-6xl text-confetti-gradient leading-tight">
           {BIRTHDAY_DATA.childName}
         </h1>
-        <p className="font-display text-sm sm:text-base tracking-[0.2em] text-[#FFFDF7]/90 uppercase mt-1">
-          Turns One
+        <p className="font-playful text-lg font-semibold text-[#1E1B4B] tracking-wide mt-1">
+          Turns One!
         </p>
 
-        <p className="text-sm text-[#FDE68A]/85 mt-3 mb-7">
+        <p className="text-sm text-[#475569] mt-2 mb-7">
           {BIRTHDAY_DATA.date} · {BIRTHDAY_DATA.city}
         </p>
 
         <button
           onClick={onOpen}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] text-[#04231F] shadow-[0_0_30px_rgba(245,158,11,0.45)] hover:scale-105 active:scale-95 transition-transform"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FB7185] via-[#F59E0B] to-[#14B8A6] px-8 py-3.5 text-sm font-playful font-semibold uppercase tracking-wider text-white shadow-lg hover:scale-105 active:scale-95 transition-transform"
         >
-          <Sparkles className="w-4 h-4" />
-          Open Invitation
+          <PartyPopper className="w-4 h-4" />
+          Open Celebration
         </button>
       </motion.div>
     </div>

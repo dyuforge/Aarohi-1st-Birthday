@@ -1,16 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cake, Calendar, CheckCircle2, MapPin, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
+import { Cake, Calendar, ExternalLink, Heart, MapPin, RotateCcw, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
 import { BIRTHDAY_DATA } from '../data/birthdayData';
-import { LotusMandala, ToranGarland } from './IndianMotifs';
+import { BalloonCluster, BuntingFlags, ConfettiDots } from './IndianMotifs';
 import { chimeEngine } from '../utils/chimeEngine';
 
-export function BirthdayMain() {
+interface BirthdayMainProps {
+  onReplayCover: () => void;
+}
+
+export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
   const [muted, setMuted] = useState(chimeEngine.isMuted());
-  const [rsvpOpen, setRsvpOpen] = useState(false);
-  const [guestName, setGuestName] = useState('');
-  const [guestCount, setGuestCount] = useState('2');
-  const [submitted, setSubmitted] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState<{ url: string; caption: string } | null>(null);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const target = new Date('2026-12-19T18:00:00+05:30').getTime();
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const toggleMute = () => {
     const next = !muted;
@@ -19,54 +37,65 @@ export function BirthdayMain() {
     if (!next) chimeEngine.playCelebrationChime();
   };
 
-  const handleRsvp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!guestName.trim()) return;
-    setSubmitted(true);
-    chimeEngine.playCelebrationChime();
-  };
+  const momentStyles = [
+    'from-[#FFE4E6] to-[#FECDD3] border-[#FB7185]/50 text-[#9F1239]',
+    'from-[#FEF3C7] to-[#FDE68A] border-[#F59E0B]/50 text-[#92400E]',
+    'from-[#CCFBF1] to-[#99F6E4] border-[#14B8A6]/50 text-[#115E59]',
+  ];
 
   const getIcon = (name: 'cake' | 'sparkles' | 'utensils') => {
-    if (name === 'cake') return <Cake className="w-6 h-6 text-[#FDE68A]" />;
-    if (name === 'sparkles') return <Sparkles className="w-6 h-6 text-[#FDE68A]" />;
-    return <Utensils className="w-6 h-6 text-[#FDE68A]" />;
+    if (name === 'cake') return <Cake className="w-6 h-6" />;
+    if (name === 'sparkles') return <Sparkles className="w-6 h-6" />;
+    return <Utensils className="w-6 h-6" />;
   };
 
   return (
-    <div className="relative min-h-screen w-full text-[#FFFDF7]">
-      {/* Floating Sound Toggle */}
+    <div className="relative min-h-screen w-full bg-[#FFFDF8] text-[#1E1B4B] overflow-x-hidden">
       <button
         onClick={toggleMute}
         aria-label="Toggle sound"
-        className="fixed bottom-5 right-5 z-40 rounded-full border border-[#F59E0B]/50 bg-[#062C27]/85 p-3 text-[#FDE68A] backdrop-blur-md shadow-lg hover:scale-105 transition"
+        className="fixed bottom-5 right-5 z-40 rounded-full border-2 border-[#FB7185] bg-white/95 p-3 text-[#E11D48] shadow-lg hover:scale-105 transition"
       >
         {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
       </button>
 
-      {/* 1. HERO SECTION WITH BACKGROUND IMAGE */}
-      <section className="relative min-h-[92vh] flex flex-col items-center justify-center px-4 py-20 overflow-hidden">
+      {/* 1. HERO WITH COLOURFUL CONFETTI & BACKGROUND */}
+      <section className="relative pt-2 pb-16 px-4 bg-gradient-to-b from-[#FFF1F2] via-[#FEF9C3]/60 to-[#FFFDF8] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center opacity-15"
           style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.hero})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#04231F]/80 via-[#062C27]/75 to-[#062C27]" />
-
-        <div className="absolute top-0 left-0 right-0 z-10">
-          <ToranGarland />
-        </div>
+        <ConfettiDots />
+        <BuntingFlags />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative z-10 max-w-2xl w-full text-center flex flex-col items-center"
+          className="relative z-10 max-w-3xl mx-auto mt-6 rounded-[2.5rem] border-2 border-[#FBBF24]/60 bg-white/85 backdrop-blur-md p-8 sm:p-12 text-center shadow-[0_20px_60px_rgba(30,27,75,0.08)]"
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-[#FDE68A] mb-4">
+          <BalloonCluster className="w-24 h-28 mx-auto -mt-2 mb-2" />
+
+          <p className="text-xs font-playful uppercase tracking-[0.24em] text-[#E11D48] font-semibold">
             {BIRTHDAY_DATA.parents} Invite You
           </p>
 
-          {/* Arched Indian Jharokha Kid Photo */}
-          <div className="w-44 h-56 sm:w-52 sm:h-64 arch-frame p-1.5 bg-gradient-to-b from-[#FDE68A] via-[#F59E0B] to-[#B45309] shadow-[0_16px_50px_rgba(245,158,11,0.3)] mb-6">
+          {/* Animated Name Reveal */}
+          <motion.h1
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.15, type: 'spring', stiffness: 160 }}
+            className="font-script text-6xl sm:text-8xl text-confetti-gradient mt-2 leading-none"
+          >
+            {BIRTHDAY_DATA.childName}
+          </motion.h1>
+
+          <p className="font-playful text-xl sm:text-2xl font-bold text-[#1E1B4B] mt-2">
+            {BIRTHDAY_DATA.turningAge} Celebration
+          </p>
+
+          {/* Portrait */}
+          <div className="mx-auto my-6 w-44 h-56 sm:w-52 sm:h-64 arch-frame p-1.5 bg-gradient-to-tr from-[#FB7185] via-[#FBBF24] to-[#2DD4BF] shadow-xl">
             <img
               src={BIRTHDAY_DATA.portrait}
               alt={BIRTHDAY_DATA.fullName}
@@ -74,81 +103,60 @@ export function BirthdayMain() {
             />
           </div>
 
-          <h1 className="font-script text-6xl sm:text-7xl text-gold-gradient leading-none">
-            {BIRTHDAY_DATA.childName}
-          </h1>
-          <p className="font-display text-lg sm:text-xl tracking-[0.22em] uppercase text-[#FFFDF7] mt-2">
-            {BIRTHDAY_DATA.turningAge}
-          </p>
-
-          {/* Crisp Date & Venue Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#04231F]/70 px-4 py-2 backdrop-blur-sm">
-              <Calendar className="w-4 h-4 text-[#F59E0B]" />
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF3C7] border border-[#F59E0B]/40 px-4 py-2 font-medium text-[#92400E]">
+              <Calendar className="w-4 h-4 text-[#D97706]" />
               {BIRTHDAY_DATA.date} · {BIRTHDAY_DATA.time}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#04231F]/70 px-4 py-2 backdrop-blur-sm">
-              <MapPin className="w-4 h-4 text-[#F59E0B]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E0F2FE] border border-[#38BDF8]/40 px-4 py-2 font-medium text-[#075985]">
+              <MapPin className="w-4 h-4 text-[#0284C7]" />
               {BIRTHDAY_DATA.venue}, {BIRTHDAY_DATA.city}
             </span>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => {
-                setSubmitted(false);
-                setRsvpOpen(true);
-              }}
-              className="rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#04231F] shadow-lg hover:scale-105 transition"
-            >
-              Confirm RSVP
-            </button>
-            <a
-              href={BIRTHDAY_DATA.mapUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-[#FDE68A]/50 bg-[#04231F]/60 px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[#FDE68A] hover:bg-[#04231F]/90 transition"
-            >
-              View Map
-            </a>
+          {/* Live Birthday Countdown */}
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mt-7">
+            {[
+              { l: 'Days', v: timeLeft.days, bg: 'bg-[#FFE4E6] text-[#BE123C]' },
+              { l: 'Hrs', v: timeLeft.hours, bg: 'bg-[#FEF3C7] text-[#B45309]' },
+              { l: 'Min', v: timeLeft.minutes, bg: 'bg-[#CCFBF1] text-[#0F766E]' },
+              { l: 'Sec', v: timeLeft.seconds, bg: 'bg-[#EDE9FE] text-[#6D28D9]' },
+            ].map((b) => (
+              <div key={b.l} className={`rounded-2xl py-3 px-2 ${b.bg}`}>
+                <div className="font-playful text-2xl sm:text-3xl font-bold">
+                  {String(b.v).padStart(2, '0')}
+                </div>
+                <div className="text-[10px] uppercase tracking-wider font-semibold">{b.l}</div>
+              </div>
+            ))}
           </div>
         </motion.div>
       </section>
 
-      {/* 2. CELEBRATION MOMENTS WITH MARIGOLD BACKGROUND */}
-      <section className="relative py-16 px-4 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.moments})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#062C27] via-[#062C27]/85 to-[#062C27]" />
-
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <LotusMandala className="w-9 h-9" />
-            <h2 className="font-display text-2xl sm:text-3xl text-gold-gradient tracking-wider uppercase">
-              Celebration
-            </h2>
-            <LotusMandala className="w-9 h-9" />
-          </div>
+      {/* 2. PARTY HIGHLIGHTS */}
+      <section className="relative py-14 px-4 bg-[#FFFDF8]">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-playful text-2xl sm:text-3xl font-bold text-[#1E1B4B] mb-8">
+            Party Highlights
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {BIRTHDAY_DATA.moments.map((item, idx) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="rounded-2xl border border-[#F59E0B]/35 bg-[#04231F]/75 backdrop-blur-md p-6 flex flex-col items-center gap-2.5 shadow-lg"
+                transition={{ delay: idx * 0.08 }}
+                className={`rounded-3xl border-2 bg-gradient-to-br p-6 flex flex-col items-center gap-2.5 shadow-sm ${
+                  momentStyles[idx % momentStyles.length]
+                }`}
               >
-                <div className="w-12 h-12 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/40 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-white/80 flex items-center justify-center shadow-sm">
                   {getIcon(item.icon)}
                 </div>
-                <h3 className="font-display text-base tracking-wide text-[#FFFDF7]">
-                  {item.title}
-                </h3>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#FDE68A]">
+                <h3 className="font-playful text-lg font-bold">{item.title}</h3>
+                <p className="text-xs font-semibold uppercase tracking-widest opacity-85">
                   {item.time}
                 </p>
               </motion.div>
@@ -157,118 +165,118 @@ export function BirthdayMain() {
         </div>
       </section>
 
-      {/* 3. KID GALLERY WITH FESTIVE LIGHTS BACKGROUND */}
-      <section className="relative py-16 px-4 overflow-hidden">
+      {/* 3. LITTLE STAR GALLERY */}
+      <section className="relative py-16 px-4 bg-gradient-to-b from-[#F0FDF4] via-[#EFF6FF] to-[#FFF1F2] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-25"
+          className="absolute inset-0 bg-cover bg-center opacity-10"
           style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.gallery})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#062C27] via-[#04231F]/90 to-[#041E1A]" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <h2 className="font-display text-2xl sm:text-3xl text-gold-gradient tracking-wider uppercase mb-10">
-            Little Star
+          <h2 className="font-playful text-2xl sm:text-3xl font-bold text-[#1E1B4B] mb-10">
+            Little Star Gallery
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {BIRTHDAY_DATA.gallery.map((photo, idx) => (
-              <motion.div
+              <motion.button
+                type="button"
                 key={photo.caption}
-                initial={{ opacity: 0, scale: 0.95 }}
+                onClick={() => setSelectedPhoto(photo)}
+                initial={{ opacity: 0, scale: 0.94 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="group"
+                transition={{ delay: idx * 0.07 }}
+                className="group text-center rounded-3xl bg-white p-2.5 border-2 border-[#FBBF24]/45 shadow-md hover:-translate-y-1 transition"
               >
-                <div className="aspect-[3/4] arch-frame p-1 bg-gradient-to-b from-[#FDE68A]/75 to-[#F59E0B]/40 overflow-hidden shadow-xl">
+                <div className="aspect-[3/4] rounded-2xl overflow-hidden">
                   <img
                     src={photo.url}
                     alt={photo.caption}
                     loading="lazy"
-                    className="w-full h-full object-cover arch-frame group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#FDE68A]/90">
+                <p className="mt-2.5 mb-1 font-playful text-sm font-semibold text-[#1E1B4B]">
                   {photo.caption}
                 </p>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. MINIMAL FOOTER */}
-      <footer className="bg-[#041E1A] border-t border-[#F59E0B]/25 py-8 px-4 text-center">
-        <p className="font-script text-3xl text-gold-gradient">
-          Bless Our Little One
-        </p>
-        <p className="text-xs uppercase tracking-[0.22em] text-[#FDE68A]/75 mt-2">
+      {/* 4. VENUE MAP & FOOTER (STATIC ONLY) */}
+      <section className="py-14 px-4 bg-[#FFFDF8] text-center">
+        <div className="max-w-xl mx-auto rounded-3xl border-2 border-[#38BDF8]/40 bg-[#F0F9FF] p-8 shadow-sm">
+          <h3 className="font-playful text-xl font-bold text-[#0C4A6E]">
+            {BIRTHDAY_DATA.venue}
+          </h3>
+          <p className="text-sm text-[#0369A1] mt-1">
+            {BIRTHDAY_DATA.city} · {BIRTHDAY_DATA.date} · {BIRTHDAY_DATA.time}
+          </p>
+          <a
+            href={BIRTHDAY_DATA.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-7 py-3 text-xs sm:text-sm font-playful font-semibold uppercase tracking-wider text-white shadow hover:bg-[#0369A1] transition"
+          >
+            <MapPin className="w-4 h-4" />
+            Google Maps Directions
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </section>
+
+      <footer className="bg-[#1E1B4B] text-white py-10 px-4 text-center">
+        <p className="font-script text-4xl text-[#FDE68A]">Bless Our Little One</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-white/75 mt-2">
           {BIRTHDAY_DATA.parents}
+        </p>
+
+        <button
+          type="button"
+          onClick={onReplayCover}
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2 text-xs uppercase tracking-wider text-[#FDE68A] hover:bg-white/10 transition"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          Replay Invite
+        </button>
+
+        <p className="mt-7 inline-flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-white/55 w-full">
+          Crafted with <Heart className="w-3 h-3 text-[#FB7185] fill-[#FB7185]" /> DYUFORGE
         </p>
       </footer>
 
-      {/* RSVP MODAL */}
       <AnimatePresence>
-        {rsvpOpen && (
+        {selectedPhoto && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+            onClick={() => setSelectedPhoto(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              className="relative w-full max-w-sm rounded-3xl border border-[#F59E0B]/50 bg-[#062C27] p-7 text-center shadow-2xl"
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-md w-full rounded-3xl bg-white p-4 text-center shadow-2xl"
             >
               <button
-                onClick={() => setRsvpOpen(false)}
-                className="absolute top-4 right-4 text-[#FDE68A]/70 hover:text-[#FDE68A]"
+                type="button"
+                onClick={() => setSelectedPhoto(null)}
+                className="absolute top-3 right-3 rounded-full bg-[#FFF1F2] p-1.5 text-[#E11D48]"
               >
                 <X className="w-5 h-5" />
               </button>
-
-              {submitted ? (
-                <div className="py-4">
-                  <CheckCircle2 className="w-12 h-12 text-[#4ADE80] mx-auto mb-3" />
-                  <h3 className="font-display text-xl text-[#FDE68A]">Thank You!</h3>
-                  <p className="text-sm text-[#FFFDF7]/85 mt-2">
-                    See you at {BIRTHDAY_DATA.childName}&apos;s birthday.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleRsvp} className="space-y-4">
-                  <h3 className="font-display text-xl text-gold-gradient uppercase tracking-wider">
-                    RSVP
-                  </h3>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your Name"
-                    value={guestName}
-                    onChange={(e) => setGuestName(e.target.value)}
-                    className="w-full rounded-xl border border-[#F59E0B]/40 bg-[#04231F] px-4 py-2.5 text-sm text-[#FFFDF7] placeholder:text-[#FFFDF7]/45 focus:outline-none focus:border-[#F59E0B]"
-                  />
-                  <select
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(e.target.value)}
-                    className="w-full rounded-xl border border-[#F59E0B]/40 bg-[#04231F] px-4 py-2.5 text-sm text-[#FFFDF7] focus:outline-none focus:border-[#F59E0B]"
-                  >
-                    <option value="1">1 Guest</option>
-                    <option value="2">2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4+ Guests</option>
-                  </select>
-                  <button
-                    type="submit"
-                    className="w-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#04231F]"
-                  >
-                    Confirm
-                  </button>
-                </form>
-              )}
-            </motion.div>
+              <img
+                src={selectedPhoto.url}
+                alt={selectedPhoto.caption}
+                className="w-full max-h-[70vh] object-contain rounded-2xl"
+              />
+              <p className="font-playful text-lg font-semibold text-[#1E1B4B] mt-3">
+                {selectedPhoto.caption}
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

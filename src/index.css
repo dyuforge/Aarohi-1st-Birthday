@@ -3,13 +3,21 @@
 @tailwind utilities;
 
 @layer utilities {
-  .text-gold-gradient {
-    background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #fef3c7 100%);
+  .font-playful {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .text-confetti-gradient {
+    background: linear-gradient(135deg, #fb7185 0%, #f59e0b 50%, #14b8a6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .arch-frame {
-    border-radius: 9999px 9999px 1.25rem 1.25rem;
+    border-radius: 9999px 9999px 1.5rem 1.5rem;
   }
 }
