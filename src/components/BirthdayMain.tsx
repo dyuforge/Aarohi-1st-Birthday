@@ -243,9 +243,23 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
           Replay Invite
         </button>
 
-        <p className="mt-7 inline-flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-white/55 w-full">
-          Crafted with <Heart className="w-3 h-3 text-[#FB7185] fill-[#FB7185]" /> DYUFORGE
-        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/65">
+          <span className="inline-flex items-center gap-1.5">
+            Crafted with <Heart className="w-3 h-3 text-[#FB7185] fill-[#FB7185]" />
+          </span>
+          <a
+            href="https://github.com/dyuforge"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#FDE68A] hover:underline font-semibold"
+          >
+            DYUFORGE
+          </a>
+          <span>·</span>
+          <a href="tel:+918088387310" className="text-[#FDE68A] hover:underline">
+            8088387310
+          </a>
+        </div>
       </footer>
 
       <AnimatePresence>
