@@ -40,16 +40,16 @@ export const BIRTHDAY_DATA = {
       caption: 'Little Princess',
     },
     {
-      url: 'https://live.staticflickr.com/936/43725771961_a89e22db02_b.jpg',
-      caption: 'Sweet Smiles',
-    },
-    {
-      url: 'https://live.staticflickr.com/1836/28897413027_eae9e0658a_b.jpg',
-      caption: 'Joyful Moments',
-    },
-    {
       url: 'https://live.staticflickr.com/3163/2656467048_7823abdb91.jpg',
       caption: 'Cake & Balloons',
+    },
+    {
+      url: 'https://live.staticflickr.com/55/163418556_9f2b22f7ba_b.jpg',
+      caption: 'Party Balloons',
+    },
+    {
+      url: 'https://live.staticflickr.com/2459/4014203159_12251ed86a_b.jpg',
+      caption: 'Festive Lights',
     },
   ],
 };
