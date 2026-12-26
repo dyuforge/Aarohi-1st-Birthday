@@ -70,10 +70,10 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
         </button>
       </div>
 
-      {/* 1. HERO WITH COLOURFUL CONFETTI & BACKGROUND */}
-      <section className="relative pt-2 pb-16 px-4 bg-gradient-to-b from-[#FFF1F2] via-[#FEF9C3]/60 to-[#FFFDF8] overflow-hidden">
+      {/* 1. HERO WITH SOFT PASTEL PINK, CREAM & CHAMPAGNE GOLD */}
+      <section className="relative pt-2 pb-16 px-4 bg-gradient-to-b from-[#FFF5F7] via-[#FCE7F3]/50 to-[#FFFDF9] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-15"
+          className="absolute inset-0 bg-cover bg-center opacity-12"
           style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.hero})` }}
         />
         <ConfettiDots />
@@ -83,11 +83,11 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative z-10 max-w-3xl mx-auto mt-6 rounded-[2.5rem] border-2 border-[#FBBF24]/60 bg-white/85 backdrop-blur-md p-8 sm:p-12 text-center shadow-[0_20px_60px_rgba(30,27,75,0.08)]"
+          className="relative z-10 max-w-3xl mx-auto mt-6 rounded-[2.5rem] border-2 border-[#D4AF62]/65 bg-[#FFFDF9]/90 backdrop-blur-md p-8 sm:p-12 text-center shadow-[0_20px_60px_rgba(159,18,57,0.08)]"
         >
           <BalloonCluster className="w-24 h-28 mx-auto -mt-2 mb-2" />
 
-          <p className="text-xs font-playful uppercase tracking-[0.24em] text-[#E11D48] font-semibold">
+          <p className="text-xs font-playful uppercase tracking-[0.24em] text-[#BE185D] font-semibold">
             {BIRTHDAY_DATA.parents} Invite You
           </p>
 
@@ -100,8 +100,8 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
             {BIRTHDAY_DATA.childName}
           </motion.h1>
 
-          <p className="font-playful text-xl sm:text-2xl font-bold text-[#1E1B4B] mt-2">
-            {BIRTHDAY_DATA.turningAge} Celebration
+          <p className="font-playful text-xl sm:text-2xl font-bold text-[#4C1D24] mt-2">
+            {BIRTHDAY_DATA.turningAge}
           </p>
 
           <div className="mx-auto my-6 w-44 h-56 sm:w-52 sm:h-64 arch-frame p-1.5 bg-gradient-to-tr from-[#FB7185] via-[#FBBF24] to-[#2DD4BF] shadow-xl">

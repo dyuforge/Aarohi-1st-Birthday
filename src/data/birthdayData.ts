@@ -1,8 +1,8 @@
-export const BIRTHDAY_DATA = {
+export const aarohiBirthdayInvitation = {
   childName: 'Aarohi',
   fullName: 'Aarohi Sharma',
-  turningAge: '1st Birthday',
-  date: 'Sat, 19 Dec 2026',
+  turningAge: '1st Birthday Celebration',
+  date: 'Saturday, 19 December 2026',
   time: '6:00 PM Onwards',
   venue: 'Taj Vivanta Courtyard',
   city: 'Bengaluru',
@@ -10,8 +10,8 @@ export const BIRTHDAY_DATA = {
   parents: 'Rohan & Meenakshi Sharma',
   backgrounds: {
     hero: 'https://live.staticflickr.com/2459/4014203159_12251ed86a_b.jpg',
-    moments: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
-    gallery: 'https://live.staticflickr.com/3049/2976294184_c08bec291a_b.jpg',
+    moments: 'https://live.staticflickr.com/55/163418556_9f2b22f7ba_b.jpg',
+    gallery: 'https://live.staticflickr.com/3163/2656467048_7823abdb91.jpg',
   },
   portrait: 'https://live.staticflickr.com/942/28818083197_f437a85bed_b.jpg',
   moments: [
@@ -53,3 +53,5 @@ export const BIRTHDAY_DATA = {
     },
   ],
 };
+
+export const BIRTHDAY_DATA = aarohiBirthdayInvitation;

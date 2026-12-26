@@ -9,10 +9,10 @@ interface InviteCoverProps {
 
 export function InviteCover({ onOpen }: InviteCoverProps) {
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-10 bg-gradient-to-br from-[#FFF1F2] via-[#FEF9C3] to-[#E0F2FE]">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-10 bg-gradient-to-br from-[#FFF5F7] via-[#FFFDF9] to-[#FCE7F3]">
       {/* Subtle festive background image */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-20"
+        className="absolute inset-0 bg-cover bg-center opacity-15"
         style={{ backgroundImage: `url(${BIRTHDAY_DATA.backgrounds.hero})` }}
       />
       <ConfettiDots />
@@ -25,7 +25,7 @@ export function InviteCover({ onOpen }: InviteCoverProps) {
         initial={{ opacity: 0, scale: 0.92, y: 18 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.65 }}
-        className="relative z-10 max-w-md w-full rounded-[2.25rem] border-2 border-[#FBBF24]/70 bg-white/90 backdrop-blur-md p-8 text-center shadow-[0_24px_64px_rgba(30,27,75,0.12)]"
+        className="relative z-10 max-w-md w-full rounded-[2.25rem] border-2 border-[#D4AF62]/65 bg-[#FFFDF9]/92 backdrop-blur-md p-8 text-center shadow-[0_24px_64px_rgba(159,18,57,0.1)]"
       >
         <BalloonCluster className="w-20 h-24 absolute -top-10 -right-5 pointer-events-none hidden sm:block" />
 
