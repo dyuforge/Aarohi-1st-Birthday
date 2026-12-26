@@ -8,7 +8,7 @@ export default function App() {
   const [opened, setOpened] = useState(false);
 
   const handleOpen = () => {
-    chimeEngine.playCelebrationChime();
+    chimeEngine.startMusic();
     setOpened(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

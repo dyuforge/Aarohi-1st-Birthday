@@ -15,9 +15,24 @@ export const BIRTHDAY_DATA = {
   },
   portrait: 'https://live.staticflickr.com/942/28818083197_f437a85bed_b.jpg',
   moments: [
-    { title: 'Cake Cutting', time: '6:30 PM', icon: 'cake' as const },
-    { title: 'Puppet Show', time: '7:15 PM', icon: 'sparkles' as const },
-    { title: 'Festive Dinner', time: '8:30 PM', icon: 'utensils' as const },
+    {
+      title: 'Cake Cutting',
+      time: '6:30 PM',
+      description: "Make a wish and cut Aarohi's first birthday cake together.",
+      icon: 'cake' as const,
+    },
+    {
+      title: 'Puppet Show',
+      time: '7:15 PM',
+      description: 'Traditional Rajasthani Kathputli tales & fun games for kids.',
+      icon: 'sparkles' as const,
+    },
+    {
+      title: 'Festive Dinner',
+      time: '8:30 PM',
+      description: 'Delightful Indian family feast & sweet treats for everyone.',
+      icon: 'utensils' as const,
+    },
   ],
   gallery: [
     {
@@ -29,7 +44,7 @@ export const BIRTHDAY_DATA = {
       caption: 'Sweet Smiles',
     },
     {
-      url: 'https://live.staticflickr.com/4578/38262008881_b28402aa1b_b.jpg',
+      url: 'https://live.staticflickr.com/1836/28897413027_eae9e0658a_b.jpg',
       caption: 'Joyful Moments',
     },
     {

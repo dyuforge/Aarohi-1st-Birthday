@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cake, Calendar, ExternalLink, Heart, MapPin, RotateCcw, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
+import { Cake, Calendar, ExternalLink, Heart, MapPin, Music, Pause, Play, RotateCcw, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
 import { BIRTHDAY_DATA } from '../data/birthdayData';
 import { BalloonCluster, BuntingFlags, ConfettiDots } from './IndianMotifs';
 import { chimeEngine } from '../utils/chimeEngine';
@@ -10,9 +10,13 @@ interface BirthdayMainProps {
 }
 
 export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
-  const [muted, setMuted] = useState(chimeEngine.isMuted());
+  const [audioState, setAudioState] = useState(chimeEngine.getState());
   const [selectedPhoto, setSelectedPhoto] = useState<{ url: string; caption: string } | null>(null);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    return chimeEngine.subscribe(() => setAudioState(chimeEngine.getState()));
+  }, []);
 
   useEffect(() => {
     const target = new Date('2026-12-19T18:00:00+05:30').getTime();
@@ -30,13 +34,6 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
     return () => clearInterval(id);
   }, []);
 
-  const toggleMute = () => {
-    const next = !muted;
-    setMuted(next);
-    chimeEngine.setMuted(next);
-    if (!next) chimeEngine.playCelebrationChime();
-  };
-
   const momentStyles = [
     'from-[#FFE4E6] to-[#FECDD3] border-[#FB7185]/50 text-[#9F1239]',
     'from-[#FEF3C7] to-[#FDE68A] border-[#F59E0B]/50 text-[#92400E]',
@@ -51,13 +48,27 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
 
   return (
     <div className="relative min-h-screen w-full bg-[#FFFDF8] text-[#1E1B4B] overflow-x-hidden">
-      <button
-        onClick={toggleMute}
-        aria-label="Toggle sound"
-        className="fixed bottom-5 right-5 z-40 rounded-full border-2 border-[#FB7185] bg-white/95 p-3 text-[#E11D48] shadow-lg hover:scale-105 transition"
-      >
-        {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-      </button>
+      {/* Floating Music Controller */}
+      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-1.5 rounded-full border-2 border-[#FB7185] bg-white/95 p-1.5 shadow-lg backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => chimeEngine.togglePlay()}
+          aria-label={audioState.isPlaying ? 'Pause birthday music' : 'Play birthday music'}
+          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FB7185] to-[#F59E0B] px-3 py-1.5 text-xs font-playful font-semibold text-white"
+        >
+          {audioState.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white" />}
+          <span className="hidden sm:inline">{audioState.isPlaying ? 'Playing' : 'Play Music'}</span>
+          <Music className="w-3.5 h-3.5 sm:hidden" />
+        </button>
+        <button
+          type="button"
+          onClick={() => chimeEngine.toggleMute()}
+          aria-label="Toggle mute"
+          className="rounded-full p-1.5 text-[#E11D48] hover:bg-[#FFF1F2] transition"
+        >
+          {audioState.isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+      </div>
 
       {/* 1. HERO WITH COLOURFUL CONFETTI & BACKGROUND */}
       <section className="relative pt-2 pb-16 px-4 bg-gradient-to-b from-[#FFF1F2] via-[#FEF9C3]/60 to-[#FFFDF8] overflow-hidden">
@@ -80,7 +91,6 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
             {BIRTHDAY_DATA.parents} Invite You
           </p>
 
-          {/* Animated Name Reveal */}
           <motion.h1
             initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -94,7 +104,6 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
             {BIRTHDAY_DATA.turningAge} Celebration
           </p>
 
-          {/* Portrait */}
           <div className="mx-auto my-6 w-44 h-56 sm:w-52 sm:h-64 arch-frame p-1.5 bg-gradient-to-tr from-[#FB7185] via-[#FBBF24] to-[#2DD4BF] shadow-xl">
             <img
               src={BIRTHDAY_DATA.portrait}
@@ -108,13 +117,18 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
               <Calendar className="w-4 h-4 text-[#D97706]" />
               {BIRTHDAY_DATA.date} · {BIRTHDAY_DATA.time}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#E0F2FE] border border-[#38BDF8]/40 px-4 py-2 font-medium text-[#075985]">
+            <a
+              href={BIRTHDAY_DATA.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E0F2FE] border border-[#38BDF8]/40 px-4 py-2 font-medium text-[#075985] hover:bg-[#BAE6FD] transition"
+            >
               <MapPin className="w-4 h-4 text-[#0284C7]" />
               {BIRTHDAY_DATA.venue}, {BIRTHDAY_DATA.city}
-            </span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {/* Live Birthday Countdown */}
           <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mt-7">
             {[
               { l: 'Days', v: timeLeft.days, bg: 'bg-[#FFE4E6] text-[#BE123C]' },
@@ -133,7 +147,7 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
         </motion.div>
       </section>
 
-      {/* 2. PARTY HIGHLIGHTS */}
+      {/* 2. PARTY HIGHLIGHTS WITH SHORT EVENT CONTENTS */}
       <section className="relative py-14 px-4 bg-[#FFFDF8]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-playful text-2xl sm:text-3xl font-bold text-[#1E1B4B] mb-8">
@@ -159,13 +173,16 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
                 <p className="text-xs font-semibold uppercase tracking-widest opacity-85">
                   {item.time}
                 </p>
+                <p className="text-xs leading-relaxed opacity-90 mt-1">
+                  {item.description}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. LITTLE STAR GALLERY */}
+      {/* 3. LITTLE STAR GALLERY (SINGLE KID) */}
       <section className="relative py-16 px-4 bg-gradient-to-b from-[#F0FDF4] via-[#EFF6FF] to-[#FFF1F2] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-10"
@@ -206,7 +223,7 @@ export function BirthdayMain({ onReplayCover }: BirthdayMainProps) {
         </div>
       </section>
 
-      {/* 4. VENUE MAP & FOOTER (STATIC ONLY) */}
+      {/* 4. VENUE MAP & FOOTER */}
       <section className="py-14 px-4 bg-[#FFFDF8] text-center">
         <div className="max-w-xl mx-auto rounded-3xl border-2 border-[#38BDF8]/40 bg-[#F0F9FF] p-8 shadow-sm">
           <h3 className="font-playful text-xl font-bold text-[#0C4A6E]">
