@@ -13,7 +13,7 @@ export const aarohiBirthdayInvitation = {
     moments: 'https://live.staticflickr.com/55/163418556_9f2b22f7ba_b.jpg',
     gallery: 'https://live.staticflickr.com/3163/2656467048_7823abdb91.jpg',
   },
-  portrait: 'https://live.staticflickr.com/942/28818083197_f437a85bed_b.jpg',
+  portrait: 'https://live.staticflickr.com/1338/579198680_9bf6b026e7_b.jpg',
   moments: [
     {
       title: 'Cake Cutting',
@@ -36,7 +36,7 @@ export const aarohiBirthdayInvitation = {
   ],
   gallery: [
     {
-      url: 'https://live.staticflickr.com/942/28818083197_f437a85bed_b.jpg',
+      url: 'https://live.staticflickr.com/1338/579198680_9bf6b026e7_b.jpg',
       caption: 'Little Princess',
     },
     {
